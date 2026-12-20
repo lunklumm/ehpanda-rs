@@ -48,9 +48,10 @@
 
 ## 最终命令与实测结果（本机，最终一轮）
 
-- `cargo test --workspace`：**46 个测试全部通过**。
+- `cargo test --workspace`：**48 个测试全部通过**。
   - `ehpanda-core`：19（3 个单元测试 + 1 个客户端/录制 HTML 集成测试 + 15 个 fixture 等价测试）。
   - `ehpanda-image`：27（4 个单元测试 + 10 个下载管线测试 + 6 个 Reader/调度测试 + 7 个校验/缓存测试）。
+  - `ehpanda-ffi`：2 个测试（错误 JSON 与未加载会话错误）。
   - `ehpanda-app`：0 个测试（CLI/bench 入口由 smoke test 与 bench 覆盖）。
 - `cargo clippy --workspace --all-targets -- -D warnings`：通过。
 - `cargo clippy -p ehpanda-app --features desktop --all-targets -- -D warnings`：通过。

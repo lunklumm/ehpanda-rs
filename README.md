@@ -5,7 +5,8 @@ EhPanda 的 Rust 重写（跨平台核心 + Windows CLI；桌面 UI 为可选 fe
 只作为行为与接口参考，未做任何修改。
 
 > 默认落地方案：Windows 桌面/CLI 客户端 + 跨平台可复用核心。当前交付以 CLI 为主入口，
-> `ehpanda-desktop`（`egui/eframe`）以 `--features desktop` 打开；iOS 外壳不在本次范围内。
+> `ehpanda-desktop`（`egui/eframe`）以 `--features desktop` 打开；iOS 侧通过
+> `crates/ehpanda-ffi`（C ABI）+ `ios/EhPandaRS`（SwiftUI）接入，Xcode 工程已生成并回写。
 
 ## 工作区结构
 
@@ -14,7 +15,10 @@ ehpanda-rs/
 ├─ crates/
 │  ├─ ehpanda-core        API 客户端、模型、HTML 解析、URL 构造、Cookie、错误
 │  ├─ ehpanda-image       流式下载、头部校验、原子缓存、/s/ 解析、去重、预取调度、延迟解码
+│  ├─ ehpanda-ffi         iOS C ABI（open/request_page/close/version/free）
 │  └─ ehpanda-app         CLI（ehpanda-cli）、基准程序（ehpanda-bench）、可选桌面 UI
+├─ ios/                   SwiftUI 壳、Bridging Header、XcodeGen 配置与生成并回写的 Xcode 工程
+├─ .github/workflows      ios.yml：GitHub Actions macOS 构建 Xcode 工程与未签名 IPA
 ├─ tests/fixtures/        Record 阶段保存的 HTML fixture（来自 Swift 测试资源，原样拷贝）
 ├─ docs/
 │  ├─ RECORD.md           基线记录、fixture 清单、断言清单
@@ -112,6 +116,17 @@ reader.set_viewport(1);
 let page = reader.request_page(1).await?;          // 下载 + 校验 + 原子缓存
 let decoded = reader.decode_page(1).await?;        // 延迟解码（spawn_blocking）
 ```
+
+## iOS / Xcode 工程
+
+- 仓库：<https://github.com/lunklumm/ehpanda-rs>（当前 public）
+- 工程：`ios/EhPandaRS.xcodeproj`（由 `ios/project.yml` 经 XcodeGen 生成并回写，含 shared scheme）
+- 构建：`.github/workflows/ios.yml` 在 `macos-15` 上为真机/模拟器编译 Rust 静态库、
+  生成 XCFramework、`xcodebuild archive` 并上传 `EhPandaRS-unsigned.ipa`。
+- 最近成功 run：<https://github.com/lunklumm/ehpanda-rs/actions/runs/50604512590>（Xcode 16.4 / iOS 18.5 SDK）
+- 本地未签名 IPA：`E:\DS工作区\EhPandaRS-unsigned.ipa`（3,081,163 字节）
+- 详细优化汇总见 [docs/OPTIMIZATION.md](docs/OPTIMIZATION.md)；iOS 使用说明见 [ios/README.md](ios/README.md)。
+- 仅验证了 macOS 上的编译/归档/打包；未在真机/模拟器运行，IPA 未签名。
 
 ## 范围与未完成项（如实说明）
 
