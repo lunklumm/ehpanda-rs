@@ -1,0 +1,137 @@
+{
+  "environment": {
+    "os": "windows",
+    "arch": "x86_64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "rust_profile": "release",
+    "pages": 48,
+    "straggler_page": 48,
+    "straggler_delay_ms": 450,
+    "sibling_delay_ms": 40,
+    "image_bytes": 1383293
+  },
+  "cold": {
+    "first_image_ready_ms": 25.12,
+    "first_image_decode_ms": 3.2,
+    "first_image_display_ms": 28.31,
+    "gallery_total_ms": 2357.19,
+    "first_page_timing": {
+      "page": 1,
+      "resolve_ms": 0.3012,
+      "download_ms": 23.007199999999997,
+      "ttfb_ms": 14.5626,
+      "total_ms": 25.0333
+    },
+    "reader_metrics": {
+      "page_requests": 49,
+      "prefetch_requests": 47,
+      "duplicate_prefetch_suppressed": 97,
+      "pages_ready": 48,
+      "pages_failed": 0,
+      "retries": 1,
+      "recovered_failures": 1,
+      "prefetch_cancelled": 0,
+      "resolve_ms_p50": 52.062200000000004,
+      "resolve_ms_p95": 69.029,
+      "download_ms_p50": 26.1368,
+      "download_ms_p95": 44.8902,
+      "download_ttfb_ms_p50": 17.876199999999997,
+      "page_total_ms_p50": 78.9649,
+      "page_total_ms_p95": 107.8411,
+      "page_total_samples": 48
+    },
+    "image_metrics": {
+      "memory_cache_hits": 0,
+      "disk_cache_hits": 0,
+      "cache_misses": 49,
+      "cache_hit_rate": 0.0,
+      "network_requests": 49,
+      "retries": 0,
+      "single_flight_joins": 0,
+      "bytes_downloaded": 66398064,
+      "validation_failures": 0,
+      "decode_count": 1,
+      "decode_cache_hits": 0,
+      "download_ms_p50": 25.7272,
+      "download_ms_p95": 41.9188
+    },
+    "disk_cache": {
+      "entries": 48,
+      "bytes": 66398064
+    },
+    "network_s_requests": 49,
+    "network_image_downloads": 49,
+    "duplicate_image_downloads": 0,
+    "prefetch_duplicate_suppressed": 97,
+    "recovered_failures": 1,
+    "pages_failed": 0
+  },
+  "warm": {
+    "first_image_ready_ms": 7.62,
+    "first_image_decode_ms": 2.13,
+    "first_image_display_ms": 9.75,
+    "gallery_total_ms": 2037.88,
+    "first_page_timing": {
+      "page": 1,
+      "resolve_ms": 0.4725,
+      "download_ms": 6.4174999999999995,
+      "ttfb_ms": null,
+      "total_ms": 7.5892
+    },
+    "reader_metrics": {
+      "page_requests": 49,
+      "prefetch_requests": 47,
+      "duplicate_prefetch_suppressed": 97,
+      "pages_ready": 48,
+      "pages_failed": 0,
+      "retries": 0,
+      "recovered_failures": 0,
+      "prefetch_cancelled": 0,
+      "resolve_ms_p50": 54.4827,
+      "resolve_ms_p95": 71.8562,
+      "download_ms_p50": 9.4182,
+      "download_ms_p95": 13.1159,
+      "download_ttfb_ms_p50": 0.0,
+      "page_total_ms_p50": 63.984899999999996,
+      "page_total_ms_p95": 83.33210000000001,
+      "page_total_samples": 48
+    },
+    "image_metrics": {
+      "memory_cache_hits": 0,
+      "disk_cache_hits": 48,
+      "cache_misses": 0,
+      "cache_hit_rate": 1.0,
+      "network_requests": 0,
+      "retries": 0,
+      "single_flight_joins": 0,
+      "bytes_downloaded": 0,
+      "validation_failures": 0,
+      "decode_count": 1,
+      "decode_cache_hits": 0,
+      "download_ms_p50": 0.0,
+      "download_ms_p95": 0.0
+    },
+    "disk_cache": {
+      "entries": 48,
+      "bytes": 66398064
+    },
+    "network_s_requests": 48,
+    "network_image_downloads": 0,
+    "duplicate_image_downloads": 0,
+    "prefetch_duplicate_suppressed": 97,
+    "recovered_failures": 0,
+    "pages_failed": 0
+  },
+  "legacy_barrier_simulation": {
+    "all_s_pages_ms": 456.76,
+    "first_image_display_ms": 482.87,
+    "note": "Rust simulation of the Swift TaskGroup batch barrier against the same local server; the real Swift runtime was not built on this Windows machine"
+  },
+  "peak_working_set_bytes": 20619264,
+  "notes": [
+    "All numbers are measured against a local synthetic 48-page fixture server.",
+    "The Swift iOS build was not available on this Windows machine; no Swift runtime numbers are fabricated.",
+    "Cold run uses an empty cache directory; warm run reuses the same directory with new clients.",
+    "Page 12's first /s/ mapping points at an expired image URL (403); one refresh recovers it."
+  ]
+}

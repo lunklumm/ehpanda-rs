@@ -1,0 +1,71 @@
+name: iOS Xcode build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust iOS targets
+        run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+
+      - name: Build Rust static libraries and XCFramework
+        run: bash ios/build_rust.sh
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: |
+          cd ios
+          xcodegen generate
+
+      - name: Build unsigned archive
+        run: |
+          xcodebuild \
+            -project ios/EhPandaRS.xcodeproj \
+            -scheme EhPandaRS \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/EhPandaRS.xcarchive \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/EhPandaRS.xcarchive/Products/Applications/EhPandaRS.app build/Payload/
+          cd build
+          zip -qry EhPandaRS-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: EhPandaRS-unsigned-ipa
+          path: build/EhPandaRS-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Commit generated Xcode project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ios/EhPandaRS.xcodeproj
+          if git diff --cached --quiet; then
+            echo "Xcode project unchanged"
+          else
+            git commit -m "chore(ios): regenerate Xcode project [skip ci]"
+            git push
+          fi

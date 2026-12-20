@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+/ehpanda-rs-cache
+/ios/Frameworks/
+/ios/build/
+/ios/EhPandaRS.xcodeproj/xcuserdata/
+/ios/EhPandaRS.xcodeproj/project.xcworkspace/xcuserdata/
+/perf-out/run*/
+*.log
