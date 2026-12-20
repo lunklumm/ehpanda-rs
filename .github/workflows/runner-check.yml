@@ -8,7 +8,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "ubuntu ok"
-  macos:
-    runs-on: macos-14
+  xcode27:
+    runs-on: xcode-27
     steps:
-      - run: echo "macos ok"
+      - run: echo "xcode-27 ok"
+  macos_latest:
+    runs-on: macos-latest
+    steps:
+      - run: echo "macos-latest ok"
+  macos15:
+    runs-on: macos-15
+    steps:
+      - run: echo "macos-15 ok"
+  macos26:
+    runs-on: macos-26
+    steps:
+      - run: echo "macos-26 ok"
